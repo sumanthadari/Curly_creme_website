@@ -449,8 +449,6 @@
     <div class="ord-plat">
       <a href="https://www.zomato.com/hyderabad/curly-creme-gachibowli/order" target="_blank" rel="noopener" class="pBtn pz"><span class="pi">🍽️</span><div><span class="pt">Order on</span>Zomato</div></a>
       <a href="https://www.swiggy.com/city/hyderabad/curly-creme-gachibowli-rest1344207" target="_blank" rel="noopener" class="pBtn ps"><span class="pi">🛵</span><div><span class="pt">Order on</span>Swiggy</div></a>
-      <a href="https://www.easydiner.com" target="_blank" rel="noopener" class="pBtn pe"><span class="pi">🍴</span><div><span class="pt">Book on</span>EasyDiner</div></a>
-      <a href="https://www.magicpin.in" target="_blank" rel="noopener" class="pBtn pm"><span class="pi">📍</span><div><span class="pt">Find on</span>MagicPin</div></a>
     </div>
   </div>
 </section>
@@ -582,16 +580,84 @@ const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersect
 document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
 
 // Chatbot
-const cbbl=document.getElementById('cbbl'),cwin=document.getElementById('cwin'),cclose=document.getElementById('cclose'),cinput=document.getElementById('cinput'),csend=document.getElementById('csend'),cmsgs=document.getElementById('cmsgs');
-cbbl.onclick=()=>cwin.classList.toggle('open');
-cclose.onclick=()=>cwin.classList.remove('open');
-const R={fl:"🍦 We have: Strawberry, Lemon, Mango, Coconut, Blueberry & Original Tart. All made fresh daily!",ti:"🕐 Open every day 11:00 AM – 11:00 PM including weekends & holidays!",or:"🛵 Order on Zomato, Swiggy, EasyDiner & MagicPin! Search 'Curly Crème Gachibowli'.",lo:"📍 Gachibowli — below Elegant Furnishings, beside SUPERGAS Franchisee, Rahmat Gulshan Colony.",pr:"⚖️ You pay by weight — only for what you take. Usually ₹100–₹350 depending on your bowl.",tp:"🍓 30+ toppings! Fresh fruits, granola, nuts, mochi, gummies, choco chips, honey, berry sauce & more!",he:"🌿 Yes! Frozen yogurt is lower in fat than regular ice cream. Real fruit, no artificial flavouring — guilt-free!",df:"Thanks for asking! 😊 Visit us in Gachibowli or order on Zomato/Swiggy. Need anything else?"};
-function gr(t){const l=t.toLowerCase();if(l.includes('flavour')||l.includes('flavor')||l.includes('taste'))return R.fl;if(l.includes('time')||l.includes('open')||l.includes('hour'))return R.ti;if(l.includes('order')||l.includes('zomato')||l.includes('swiggy')||l.includes('online'))return R.or;if(l.includes('locat')||l.includes('where')||l.includes('address'))return R.lo;if(l.includes('price')||l.includes('cost')||l.includes('much'))return R.pr;if(l.includes('topping'))return R.tp;if(l.includes('health')||l.includes('calori')||l.includes('fat'))return R.he;return R.df}
-function am(t,c){const d=document.createElement('div');d.className='cm '+c;d.textContent=t;cmsgs.appendChild(d);cmsgs.scrollTop=cmsgs.scrollHeight}
-function qr(t){am(t,'usr');setTimeout(()=>am(gr(t),'bot'),550)}
-function send(){const v=cinput.value.trim();if(!v)return;am(v,'usr');cinput.value='';setTimeout(()=>am(gr(v),'bot'),550)}
-csend.onclick=send;
-cinput.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-</script>
-</body>
-</html>
+// Enhanced Chatbot Logic
+const cbbl=document.getElementById('cbbl'),
+      cwin=document.getElementById('cwin'),
+      cclose=document.getElementById('cclose'),
+      cinput=document.getElementById('cinput'),
+      csend=document.getElementById('csend'),
+      cmsgs=document.getElementById('cmsgs');
+
+// Toggle Window
+cbbl.onclick = () => {
+    cwin.classList.toggle('open');
+    if(cwin.classList.contains('open')) cinput.focus();
+};
+
+cclose.onclick = () => cwin.classList.remove('open');
+
+// Knowledge Base
+const R = {
+    fl: "🍦 Our current lineup: Strawberry, Lemon, Mango, Coconut, Blueberry, and Original Tart. All made fresh daily!",
+    ti: "🕐 We are open every day from 11:00 AM to 11:00 PM (Gachibowli).",
+    or: "🛵 You can find us on Zomato, Swiggy, EasyDiner, and MagicPin. Just search for 'Curly Crème Gachibowli'!",
+    lo: "📍 Visit us in Gachibowli! We are located below Elegant Furnishings, right beside the SUPERGAS Franchisee.",
+    pr: "⚖️ We follow a 'Pay by Weight' model. Most bowls range between ₹150 and ₹350 depending on your toppings!",
+    tp: "🍓 We have 30+ toppings! Fresh fruits, nuts, mochi, gummies, and premium sauces like Berry and Honey.",
+    he: "🌿 It sure is! Our frozen yogurt is lower in fat than ice cream and made with real fruit—no artificial flavors.",
+    df: "I'm not quite sure about that. 😊 But you can visit us in Gachibowli to find out, or ask about our flavours!"
+};
+
+// Better matching logic using Regex
+function getResponse(text) {
+    const msg = text.toLowerCase();
+    if (msg.match(/(flavour|flavor|taste|menu|what do you have)/)) return R.fl;
+    if (msg.match(/(time|open|close|hour|when)/)) return R.ti;
+    if (msg.match(/(order|delivery|zomato|swiggy|online)/)) return R.or;
+    if (msg.match(/(location|where|address|place|direction)/)) return R.lo;
+    if (msg.match(/(price|cost|how much|cheap|expensive|weight)/)) return R.pr;
+    if (msg.match(/(topping|fruit|chocolate|sauce)/)) return R.tp;
+    if (msg.match(/(health|calor|fat|diet|sugar)/)) return R.he;
+    return R.df;
+}
+
+// Add message to UI
+function addMessage(text, side) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `cm ${side}`;
+    msgDiv.textContent = text;
+    cmsgs.appendChild(msgDiv);
+    cmsgs.scrollTop = cmsgs.scrollHeight;
+}
+
+// Simulate "Typing" for a premium feel
+function botReply(userText) {
+    const typing = document.createElement('div');
+    typing.className = 'cm bot typing';
+    typing.textContent = '...';
+    cmsgs.appendChild(typing);
+    cmsgs.scrollTop = cmsgs.scrollHeight;
+
+    setTimeout(() => {
+        typing.remove(); 
+        addMessage(getResponse(userText), 'bot');
+    }, 1000);
+}
+
+// Handle Quick Replies (Buttons)
+function qr(t) {
+    addMessage(t, 'usr');
+    botReply(t);
+}
+
+// Handle Input Send
+function handleSend() {
+    const val = cinput.value.trim();
+    if (!val) return;
+    addMessage(val, 'usr');
+    cinput.value = '';
+    botReply(val);
+}
+
+csend.onclick = handleSend;
+cinput.onkeydown = (e) => { if (e.key === 'Enter') handleSend(); };
