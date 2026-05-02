@@ -16,12 +16,7 @@
       --pink:#F2C4CE; --pk2:#D4889A;
       --text:#2A1505; --soft:#7A5C42;
     }
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{font-family:'Instrument Sans',sans-serif;background:var(--cr2);color:var(--text);overflow-x:hidden;cursor:none}
-    .cur{width:14px;height:14px;background:var(--brown);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:multiply;transition:transform .15s}
-    .cur-r{width:38px;height:38px;border:1.5px solid var(--brown);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .3s ease;opacity:.4}
-    @media(hover:none){.cur,.cur-r{display:none}body{cursor:auto}}
+   
 
 /* Professional Gallery Fix - Updated */
     .gal-inner {
@@ -71,7 +66,7 @@
     .nlinks a:hover{color:var(--brown)}
     .ncta{background:var(--brown)!important;color:var(--cream)!important;padding:.45rem 1.1rem;border-radius:50px}
     .ncta:hover{background:var(--bl)!important}
-    .hmbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:4px}
+    .hmbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
     .hmbg span{display:block;width:22px;height:2px;background:var(--brown);border-radius:2px}
 
     /* HERO */
@@ -557,14 +552,9 @@
 </div>
 
 <script>
-// Cursor
-const cur=document.getElementById('cur'),curR=document.getElementById('curR');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
-(function a(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(a)})();
 
-// Nav scroll shadow
-window.addEventListener('scroll',()=>{document.getElementById('nav').style.boxShadow=window.scrollY>20?'0 4px 22px rgba(107,66,38,.08)':''});
+
+
 
 // Hamburger
 document.getElementById('hmbg').addEventListener('click',()=>{
